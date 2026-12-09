@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arduino Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Arduino Lab</h1>
+      <div class="connection">
+        <span id="status" class="status" data-state="disconnected">Inte ansluten</span>
+        <button id="connect" type="button">Anslut</button>
+      </div>
+    </header>
+
+    <p id="unsupported" class="notice" hidden>
+      Den här webbläsaren saknar Web Serial. Öppna sidan i Chrome eller Edge på datorn som Arduinon sitter i.
+    </p>
+
+    <section class="card" aria-labelledby="led-title">
+      <h2 id="led-title">Lysdiod (pin 13)</h2>
+      <div class="led-row">
+        <span id="led-indicator" class="led" data-on="false" aria-hidden="true"></span>
+        <span id="led-text">Släckt</span>
+        <button id="led-toggle" type="button" disabled>Tänd</button>
+      </div>
+    </section>
+
+    <section class="card viz-root" aria-labelledby="a0-title">
+      <h2 id="a0-title">Analog ingång A0</h2>
+      <p class="hero"><span id="a0-value">–</span><span class="unit"> / 1023</span></p>
+      <div class="chart-wrap">
+        <canvas id="a0-chart" height="160" role="img" aria-label="A0 de senaste 30 sekunderna"></canvas>
+        <div id="a0-tooltip" class="tooltip" hidden></div>
+      </div>
+      <p class="hint">Utan något inkopplat "flyter" A0 och visar brus. Koppla en potentiometer mellan 5V, A0 och GND för att styra värdet.</p>
+      <label class="rate">
+        Uppdatering
+        <select id="rate" disabled>
+          <option value="50">20 gånger/s</option>
+          <option value="200" selected>5 gånger/s</option>
+          <option value="1000">1 gång/s</option>
+          <option value="0">Av</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="card" aria-labelledby="log-title">
+      <h2 id="log-title">Logg</h2>
+      <pre id="log" class="log" aria-live="polite"></pre>
+      <form id="send-form" class="send">
+        <input id="send-input" type="text" placeholder="Skicka kommando, t.ex. PING" autocomplete="off" disabled>
+        <button type="submit" id="send-button" disabled>Skicka</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
