@@ -12,6 +12,9 @@ const ui = {
   ledText: $('led-text'),
   btnIndicator: $('btn-indicator'),
   btnText: $('btn-text'),
+  pwm: $('pwm'),
+  pwmIndicator: $('pwm-indicator'),
+  pwmText: $('pwm-text'),
   ledToggle: $('led-toggle'),
   a0Value: $('a0-value'),
   chart: $('a0-chart'),
@@ -34,7 +37,7 @@ function setConnected(connected, message) {
   ui.status.dataset.state = connected ? 'connected' : (message ? 'error' : 'disconnected');
   ui.status.textContent = message || (connected ? 'Ansluten' : 'Inte ansluten');
   ui.connect.textContent = connected ? 'Koppla från' : 'Anslut';
-  for (const el of [ui.ledToggle, ui.rate, ui.sendInput, ui.sendButton]) {
+  for (const el of [ui.ledToggle, ui.pwm, ui.rate, ui.sendInput, ui.sendButton]) {
     el.disabled = !connected;
   }
 }
@@ -80,6 +83,13 @@ transport.onLine = (line) => {
       ui.btnText.textContent = `Knappen (pin 2): ${pressed ? 'intryckt' : 'släppt'}`;
       break;
     }
+    case 'PWM': {
+      const level = Number(argument);
+      // Don't move the slider under the user's finger while they drag it.
+      if (Number.isFinite(level) && !pwmDragging) ui.pwm.value = level;
+      if (Number.isFinite(level)) renderPwm(level);
+      break;
+    }
     case 'RATE':
       if ([...ui.rate.options].some((o) => o.value === argument)) ui.rate.value = argument;
       break;
@@ -97,6 +107,32 @@ async function send(line) {
 }
 
 ui.ledToggle.addEventListener('click', () => send(ledOn ? 'LED 0' : 'LED 1'));
+// Dragging the slider fires many input events; send at most one command per
+// PWM_SEND_MS and always the final value, so the serial line is not flooded.
+const PWM_SEND_MS = 50;
+let pwmDragging = false;
+let pwmSendTimer = null;
+let pwmLastSent = null;
+
+function sendPwm() {
+  pwmSendTimer = null;
+  const level = ui.pwm.value;
+  if (level === pwmLastSent) return;
+  pwmLastSent = level;
+  send(`PWM ${level}`);
+}
+
+ui.pwm.addEventListener('input', () => {
+  pwmDragging = true;
+  renderPwm(Number(ui.pwm.value));
+  if (pwmSendTimer === null) pwmSendTimer = setTimeout(sendPwm, PWM_SEND_MS);
+});
+ui.pwm.addEventListener('change', () => {
+  pwmDragging = false;
+  clearTimeout(pwmSendTimer);
+  sendPwm();
+});
+
 ui.rate.addEventListener('change', () => send(`RATE ${ui.rate.value}`));
 ui.sendForm.addEventListener('submit', (event) => {
   event.preventDefault();
@@ -112,6 +148,12 @@ function renderLed() {
   ui.ledIndicator.dataset.on = String(ledOn);
   ui.ledText.textContent = ledOn ? 'Tänd' : 'Släckt';
   ui.ledToggle.textContent = ledOn ? 'Släck' : 'Tänd';
+}
+
+function renderPwm(level) {
+  ui.pwmText.textContent = `${Math.round((level / 255) * 100)} %`;
+  // Dim but visible when off, so the indicator never disappears entirely.
+  ui.pwmIndicator.style.opacity = String(level === 0 ? 0.15 : 0.3 + (level / 255) * 0.7);
 }
 
 function addLog(text, kind = 'in') {

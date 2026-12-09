@@ -35,6 +35,16 @@
       <p class="hint">Koppla en tryckknapp mellan pin 2 och GND. Varje tryck tänder eller släcker lampan.</p>
     </section>
 
+    <section class="card" aria-labelledby="pwm-title">
+      <h2 id="pwm-title">Dimbar lysdiod (pin 9)</h2>
+      <div class="led-row">
+        <span id="pwm-indicator" class="led" data-on="true" style="opacity: 0.15" aria-hidden="true"></span>
+        <input id="pwm" class="slider" type="range" min="0" max="255" value="0" aria-label="Ljusstyrka" disabled>
+        <span id="pwm-text" class="pwm-text">0 %</span>
+      </div>
+      <p class="hint">Koppla pin 9 → motstånd (220–1000 Ω) → lysdiodens långa ben, och det korta benet → GND.</p>
+    </section>
+
     <section class="card viz-root" aria-labelledby="a0-title">
       <h2 id="a0-title">Analog ingång A0</h2>
       <p class="hero"><span id="a0-value">–</span><span class="unit"> / 1023</span></p>

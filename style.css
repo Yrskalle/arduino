@@ -119,6 +119,9 @@ button:disabled, select:disabled, input:disabled { opacity: 0.5; cursor: not-all
 .btn-dot[data-pressed="true"] { background: var(--text-primary); border-color: var(--text-primary); }
 .led[data-on="true"] { background: var(--led-on); box-shadow: 0 0 12px var(--led-on); }
 
+.slider { flex: 1; min-width: 0; padding: 0; accent-color: var(--led-on); }
+.pwm-text { width: 3.5em; text-align: right; font-variant-numeric: tabular-nums; }
+
 .hero { margin: 0 0 8px; font-size: 2.4rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .hero .unit { font-size: 1rem; color: var(--text-secondary); font-weight: 400; }
 

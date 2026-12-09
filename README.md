@@ -19,6 +19,12 @@ You can then switch the built-in LED (pin 13) and watch analog input A0 live.
 resistor is needed; the sketch uses the board's internal pull-up. Each press
 toggles the LED, and the web app follows along.
 
+**Dimmable LED (optional):** connect pin 9 → a 220–1000 Ω resistor → the
+LED's long leg (anode), and the LED's short leg (cathode) → GND. Pin 9 is a
+PWM pin, so the slider in the web app sets its brightness.
+
+![Dimmable LED wiring: pin 9 to a resistor to the LED's long leg, short leg to GND](docs/wiring-led.svg)
+
 ![Push button wiring: pin 2 to one corner leg, GND to the opposite corner](docs/wiring-button.svg)
 With nothing connected, A0 floats and shows noise; wire a potentiometer
 between 5V, A0 and GND to control it.
@@ -33,10 +39,12 @@ Plain text lines at 115200 baud, terminated by `\n`.
 | board → app | `A0 <0-1023>` | analog reading, every `RATE` ms |
 | board → app | `LED <0\|1>` | LED state, after every change or `LED` command |
 | board → app | `BTN <0\|1>` | push button released or pressed |
+| board → app | `PWM <0-255>` | brightness of the external LED on pin 9 |
 | board → app | `RATE <ms>` | current telemetry interval |
 | board → app | `PONG` | reply to `PING` |
 | board → app | `ERR <message>` | command not understood |
 | app → board | `LED 1` / `LED 0` / `LED ?` | switch the LED or ask for its state |
+| app → board | `PWM <0-255>` / `PWM ?` | dim the external LED or ask for its brightness |
 | app → board | `RATE <ms>` | telemetry interval, `0` = off, otherwise 20–5000 |
 | app → board | `PING` | check that the board answers |
 

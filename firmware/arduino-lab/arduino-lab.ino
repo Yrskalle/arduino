@@ -9,26 +9,31 @@
 //   A0 <0-1023>                   analog reading, every RATE milliseconds
 //   LED <0|1>                     LED state, after every change or LED command
 //   BTN <0|1>                     push button released (0) or pressed (1)
+//   PWM <0-255>                   brightness of the external LED on pin 9
 //   RATE <ms>                     current telemetry interval
 //   PONG                          reply to PING
 //   ERR <message>                 the command was not understood
 //
 // Web app -> board:
 //   LED 1 | LED 0 | LED ?         switch the built-in LED (pin 13) or ask for its state
+//   PWM <0-255> | PWM ?           set or ask for the external LED's brightness
 //   RATE <ms>                     telemetry interval, 0 = off, otherwise 20-5000
 //   PING                          check that the board answers
 //
 // Wiring: a push button between pin 2 and GND (no resistor needed, the
 // internal pull-up is used). Each press toggles the LED.
+// An external LED with a 220-1000 ohm series resistor between pin 9 and
+// GND. Pin 9 supports PWM, so its brightness can be dimmed.
 
 #include <stdlib.h>
 #include <string.h>
 
-const char FIRMWARE_VERSION[] = "2";
+const char FIRMWARE_VERSION[] = "3";
 const long BAUD_RATE = 115200;
 const uint8_t LED_PIN = LED_BUILTIN;
 const uint8_t SENSOR_PIN = A0;
 const uint8_t BUTTON_PIN = 2;
+const uint8_t PWM_LED_PIN = 9;  // must be a PWM pin (3, 5, 6, 9, 10 or 11 on the Uno)
 const unsigned long DEBOUNCE_MS = 30;
 
 const uint8_t MAX_LINE = 32;
@@ -37,6 +42,7 @@ uint8_t lineLength = 0;
 bool lineOverflow = false;
 
 bool ledOn = false;
+uint8_t pwmLevel = 0;  // 0 = off, 255 = full brightness
 unsigned long telemetryIntervalMs = 200;
 unsigned long lastTelemetryMs = 0;
 
@@ -53,6 +59,11 @@ void setLed(bool on) {
   ledOn = on;
   digitalWrite(LED_PIN, ledOn ? HIGH : LOW);
   reportLed();
+}
+
+void reportPwm() {
+  Serial.print(F("PWM "));
+  Serial.println(pwmLevel);
 }
 
 void reportButton() {
@@ -84,6 +95,20 @@ void handleCommand(char *line) {
     } else {
       Serial.println(F("ERR LED expects 1, 0 or ?"));
     }
+  } else if (strcmp(command, "PWM") == 0) {
+    if (argument != NULL && strcmp(argument, "?") == 0) {
+      reportPwm();
+      return;
+    }
+    char *end = NULL;
+    long value = argument != NULL ? strtol(argument, &end, 10) : -1;
+    if (argument == NULL || *end != '\0' || value < 0 || value > 255) {
+      Serial.println(F("ERR PWM expects 0-255 or ?"));
+      return;
+    }
+    pwmLevel = (uint8_t)value;
+    analogWrite(PWM_LED_PIN, pwmLevel);
+    reportPwm();
   } else if (strcmp(command, "RATE") == 0) {
     if (argument == NULL) {
       reportRate();
@@ -160,11 +185,14 @@ void setup() {
   pinMode(LED_PIN, OUTPUT);
   digitalWrite(LED_PIN, LOW);
   pinMode(BUTTON_PIN, INPUT_PULLUP);
+  pinMode(PWM_LED_PIN, OUTPUT);
+  analogWrite(PWM_LED_PIN, 0);
   Serial.begin(BAUD_RATE);
   Serial.print(F("HELLO arduino-lab "));
   Serial.println(FIRMWARE_VERSION);
   reportLed();
   reportButton();
+  reportPwm();
   reportRate();
 }
 
