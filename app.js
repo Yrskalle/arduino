@@ -10,6 +10,8 @@ const ui = {
   unsupported: $('unsupported'),
   ledIndicator: $('led-indicator'),
   ledText: $('led-text'),
+  btnIndicator: $('btn-indicator'),
+  btnText: $('btn-text'),
   ledToggle: $('led-toggle'),
   a0Value: $('a0-value'),
   chart: $('a0-chart'),
@@ -72,6 +74,12 @@ transport.onLine = (line) => {
       ledOn = argument === '1';
       renderLed();
       break;
+    case 'BTN': {
+      const pressed = argument === '1';
+      ui.btnIndicator.dataset.pressed = String(pressed);
+      ui.btnText.textContent = `Knappen (pin 2): ${pressed ? 'intryckt' : 'släppt'}`;
+      break;
+    }
     case 'RATE':
       if ([...ui.rate.options].some((o) => o.value === argument)) ui.rate.value = argument;
       break;

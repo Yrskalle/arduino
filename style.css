@@ -109,6 +109,14 @@ button:disabled, select:disabled, input:disabled { opacity: 0.5; cursor: not-all
   background: var(--grid);
   border: 1px solid var(--border);
 }
+.button-row { margin-top: 12px; }
+.btn-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 2px solid var(--text-secondary);
+}
+.btn-dot[data-pressed="true"] { background: var(--text-primary); border-color: var(--text-primary); }
 .led[data-on="true"] { background: var(--led-on); box-shadow: 0 0 12px var(--led-on); }
 
 .hero { margin: 0 0 8px; font-size: 2.4rem; font-weight: 600; font-variant-numeric: tabular-nums; }

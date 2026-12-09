@@ -22,12 +22,17 @@
     </p>
 
     <section class="card" aria-labelledby="led-title">
-      <h2 id="led-title">Lysdiod (pin 13)</h2>
+      <h2 id="led-title">Lysdiod (pin 13) och knapp</h2>
       <div class="led-row">
         <span id="led-indicator" class="led" data-on="false" aria-hidden="true"></span>
         <span id="led-text">Släckt</span>
         <button id="led-toggle" type="button" disabled>Tänd</button>
       </div>
+      <div class="led-row button-row">
+        <span id="btn-indicator" class="btn-dot" data-pressed="false" aria-hidden="true"></span>
+        <span id="btn-text">Knappen (pin 2): släppt</span>
+      </div>
+      <p class="hint">Koppla en tryckknapp mellan pin 2 och GND. Varje tryck tänder eller släcker lampan.</p>
     </section>
 
     <section class="card viz-root" aria-labelledby="a0-title">

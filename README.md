@@ -14,6 +14,10 @@ browser talks to the board over USB with the
    into, click *Anslut* and pick the board.
 
 You can then switch the built-in LED (pin 13) and watch analog input A0 live.
+
+**Push button (optional):** connect a push button between pin 2 and GND. No
+resistor is needed; the sketch uses the board's internal pull-up. Each press
+toggles the LED, and the web app follows along.
 With nothing connected, A0 floats and shows noise; wire a potentiometer
 between 5V, A0 and GND to control it.
 
@@ -25,7 +29,8 @@ Plain text lines at 115200 baud, terminated by `\n`.
 |---|---|---|
 | board → app | `HELLO arduino-lab <version>` | sent once at startup |
 | board → app | `A0 <0-1023>` | analog reading, every `RATE` ms |
-| board → app | `LED <0\|1>` | LED state, after every `LED` command |
+| board → app | `LED <0\|1>` | LED state, after every change or `LED` command |
+| board → app | `BTN <0\|1>` | push button released or pressed |
 | board → app | `RATE <ms>` | current telemetry interval |
 | board → app | `PONG` | reply to `PING` |
 | board → app | `ERR <message>` | command not understood |
