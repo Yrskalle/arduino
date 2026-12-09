@@ -7,7 +7,7 @@
   <rect x="20" y="370" width="70" height="80" rx="4" fill="#b8b8b8"/>
   <text x="55" y="470" font-size="13" fill="#ffffff" text-anchor="middle">USB</text>
   <text x="330" y="380" font-size="34" font-weight="700" fill="#ffffff" text-anchor="middle">Arduino Uno</text>
-  <text x="330" y="412" font-size="15" fill="#d6eef2" text-anchor="middle">USB-kontakten till vänster</text>
+  <text x="330" y="412" font-size="15" fill="#d6eef2" text-anchor="middle">USB connector on the left</text>
 
   <!-- Built-in LED "L" -->
   <rect x="300" y="248" width="14" height="9" rx="2" fill="#f2a600"/>
@@ -59,8 +59,8 @@
   <circle cx="808" cy="208" r="7" fill="#9a9a9a"/>
   <circle cx="712" cy="112" r="4" fill="#f2a600"/>
   <circle cx="808" cy="208" r="4" fill="#222222"/>
-  <text x="760" y="250" font-size="15" fill="#191919" text-anchor="middle" font-weight="600">Tryckknapp</text>
-  <text x="760" y="270" font-size="13" fill="#666666" text-anchor="middle">sedd ovanifrån, 4 ben</text>
+  <text x="760" y="250" font-size="15" fill="#191919" text-anchor="middle" font-weight="600">Push button</text>
+  <text x="760" y="270" font-size="13" fill="#666666" text-anchor="middle">seen from above, 4 legs</text>
 
   <!-- Wires (drawn last so they sit on top) -->
   <path d="M542 197 C 542 120, 640 112, 712 112" fill="none" stroke="#f2a600" stroke-width="6" stroke-linecap="round"/>
@@ -71,12 +71,12 @@
   <!-- Legend -->
   <g font-size="15" fill="#191919">
     <line x1="630" y1="330" x2="670" y2="330" stroke="#f2a600" stroke-width="6" stroke-linecap="round"/>
-    <text x="682" y="335">Pin 2 → ett hörnben</text>
+    <text x="682" y="335">Pin 2 → one corner leg</text>
     <line x1="630" y1="365" x2="670" y2="365" stroke="#222222" stroke-width="6" stroke-linecap="round"/>
-    <text x="682" y="370">GND → motsatt hörn</text>
-    <text x="630" y="410" font-size="13" fill="#666666">Använd diagonalt motsatta ben,</text>
-    <text x="630" y="428" font-size="13" fill="#666666">då spelar det ingen roll hur</text>
-    <text x="630" y="446" font-size="13" fill="#666666">knappen är vriden.</text>
-    <text x="630" y="476" font-size="13" fill="#666666">Inget motstånd behövs.</text>
+    <text x="682" y="370">GND → opposite corner</text>
+    <text x="630" y="410" font-size="13" fill="#666666">Use diagonally opposite legs,</text>
+    <text x="630" y="428" font-size="13" fill="#666666">then it does not matter how</text>
+    <text x="630" y="446" font-size="13" fill="#666666">the button is turned.</text>
+    <text x="630" y="476" font-size="13" fill="#666666">No resistor needed.</text>
   </g>
 </svg>
