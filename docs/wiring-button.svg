@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title>Push button wiring: pin 2 and GND on an Arduino Uno</title>
+  <rect width="900" height="560" fill="#ffffff"/>
+
+  <!-- Arduino Uno -->
+  <rect x="40" y="170" width="560" height="340" rx="16" fill="#1f7a8c"/>
+  <rect x="20" y="370" width="70" height="80" rx="4" fill="#b8b8b8"/>
+  <text x="55" y="470" font-size="13" fill="#ffffff" text-anchor="middle">USB</text>
+  <text x="330" y="380" font-size="34" font-weight="700" fill="#ffffff" text-anchor="middle">Arduino Uno</text>
+  <text x="330" y="412" font-size="15" fill="#d6eef2" text-anchor="middle">USB-kontakten till vänster</text>
+
+  <!-- Built-in LED "L" -->
+  <rect x="300" y="248" width="14" height="9" rx="2" fill="#f2a600"/>
+  <text x="322" y="257" font-size="13" fill="#ffffff">L</text>
+
+  <!-- Top header: 10 pins + 8 pins -->
+  <g font-size="12" fill="#ffffff">
+    <rect x="148" y="186" width="244" height="22" rx="3" fill="#222222"/>
+    <rect x="410" y="186" width="196" height="22" rx="3" fill="#222222"/>
+    <!-- labels under the pins, printed vertically like on the board -->
+    <text x="160" y="216" transform="rotate(90 160 216)" dominant-baseline="middle" text-anchor="start">SCL</text>
+    <text x="184" y="216" transform="rotate(90 184 216)" dominant-baseline="middle" text-anchor="start">SDA</text>
+    <text x="208" y="216" transform="rotate(90 208 216)" dominant-baseline="middle" text-anchor="start">AREF</text>
+    <text x="232" y="216" transform="rotate(90 232 216)" dominant-baseline="middle" text-anchor="start" font-weight="700" fill="#ffd54f">GND</text>
+    <text x="256" y="216" transform="rotate(90 256 216)" dominant-baseline="middle" text-anchor="start">13</text>
+    <text x="280" y="216" transform="rotate(90 280 216)" dominant-baseline="middle" text-anchor="start">12</text>
+    <text x="304" y="216" transform="rotate(90 304 216)" dominant-baseline="middle" text-anchor="start">11</text>
+    <text x="328" y="216" transform="rotate(90 328 216)" dominant-baseline="middle" text-anchor="start">10</text>
+    <text x="352" y="216" transform="rotate(90 352 216)" dominant-baseline="middle" text-anchor="start">9</text>
+    <text x="376" y="216" transform="rotate(90 376 216)" dominant-baseline="middle" text-anchor="start">8</text>
+    <text x="422" y="216" transform="rotate(90 422 216)" dominant-baseline="middle" text-anchor="start">7</text>
+    <text x="446" y="216" transform="rotate(90 446 216)" dominant-baseline="middle" text-anchor="start">6</text>
+    <text x="470" y="216" transform="rotate(90 470 216)" dominant-baseline="middle" text-anchor="start">5</text>
+    <text x="494" y="216" transform="rotate(90 494 216)" dominant-baseline="middle" text-anchor="start">4</text>
+    <text x="518" y="216" transform="rotate(90 518 216)" dominant-baseline="middle" text-anchor="start">3</text>
+    <text x="542" y="216" transform="rotate(90 542 216)" dominant-baseline="middle" text-anchor="start" font-weight="700" fill="#ffd54f">2</text>
+    <text x="566" y="216" transform="rotate(90 566 216)" dominant-baseline="middle" text-anchor="start">TX1</text>
+    <text x="590" y="216" transform="rotate(90 590 216)" dominant-baseline="middle" text-anchor="start">RX0</text>
+  </g>
+  <g fill="#555555">
+    <rect x="155" y="192" width="10" height="10"/><rect x="179" y="192" width="10" height="10"/>
+    <rect x="203" y="192" width="10" height="10"/><rect x="251" y="192" width="10" height="10"/>
+    <rect x="275" y="192" width="10" height="10"/><rect x="299" y="192" width="10" height="10"/>
+    <rect x="323" y="192" width="10" height="10"/><rect x="347" y="192" width="10" height="10"/>
+    <rect x="371" y="192" width="10" height="10"/><rect x="417" y="192" width="10" height="10"/>
+    <rect x="441" y="192" width="10" height="10"/><rect x="465" y="192" width="10" height="10"/>
+    <rect x="489" y="192" width="10" height="10"/><rect x="513" y="192" width="10" height="10"/>
+    <rect x="561" y="192" width="10" height="10"/><rect x="585" y="192" width="10" height="10"/>
+  </g>
+  <rect x="227" y="192" width="10" height="10" fill="#ffd54f"/>
+  <rect x="537" y="192" width="10" height="10" fill="#ffd54f"/>
+
+  <!-- Push button, seen from above -->
+  <rect x="700" y="100" width="120" height="120" rx="8" fill="#e6e6e6" stroke="#9a9a9a" stroke-width="2"/>
+  <circle cx="760" cy="160" r="34" fill="#3a3a3a"/>
+  <circle cx="712" cy="112" r="7" fill="#9a9a9a"/>
+  <circle cx="808" cy="112" r="7" fill="#9a9a9a"/>
+  <circle cx="712" cy="208" r="7" fill="#9a9a9a"/>
+  <circle cx="808" cy="208" r="7" fill="#9a9a9a"/>
+  <circle cx="712" cy="112" r="4" fill="#f2a600"/>
+  <circle cx="808" cy="208" r="4" fill="#222222"/>
+  <text x="760" y="250" font-size="15" fill="#191919" text-anchor="middle" font-weight="600">Tryckknapp</text>
+  <text x="760" y="270" font-size="13" fill="#666666" text-anchor="middle">sedd ovanifrån, 4 ben</text>
+
+  <!-- Wires (drawn last so they sit on top) -->
+  <path d="M542 197 C 542 120, 640 112, 712 112" fill="none" stroke="#f2a600" stroke-width="6" stroke-linecap="round"/>
+  <path d="M232 197 C 232 40, 600 50, 860 60 C 880 61, 880 208, 808 208" fill="none" stroke="#222222" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="712" cy="112" r="5" fill="#f2a600"/>
+  <circle cx="808" cy="208" r="5" fill="#222222"/>
+
+  <!-- Legend -->
+  <g font-size="15" fill="#191919">
+    <line x1="630" y1="330" x2="670" y2="330" stroke="#f2a600" stroke-width="6" stroke-linecap="round"/>
+    <text x="682" y="335">Pin 2 → ett hörnben</text>
+    <line x1="630" y1="365" x2="670" y2="365" stroke="#222222" stroke-width="6" stroke-linecap="round"/>
+    <text x="682" y="370">GND → motsatt hörn</text>
+    <text x="630" y="410" font-size="13" fill="#666666">Använd diagonalt motsatta ben,</text>
+    <text x="630" y="428" font-size="13" fill="#666666">då spelar det ingen roll hur</text>
+    <text x="630" y="446" font-size="13" fill="#666666">knappen är vriden.</text>
+    <text x="630" y="476" font-size="13" fill="#666666">Inget motstånd behövs.</text>
+  </g>
+</svg>

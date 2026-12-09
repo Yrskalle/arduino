@@ -18,6 +18,8 @@ You can then switch the built-in LED (pin 13) and watch analog input A0 live.
 **Push button (optional):** connect a push button between pin 2 and GND. No
 resistor is needed; the sketch uses the board's internal pull-up. Each press
 toggles the LED, and the web app follows along.
+
+![Push button wiring: pin 2 to one corner leg, GND to the opposite corner](docs/wiring-button.svg)
 With nothing connected, A0 floats and shows noise; wire a potentiometer
 between 5V, A0 and GND to control it.
 
