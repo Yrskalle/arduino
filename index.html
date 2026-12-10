@@ -21,6 +21,45 @@
       Den här webbläsaren saknar Web Serial. Öppna sidan i Chrome eller Edge på datorn som Arduinon sitter i.
     </p>
 
+    <section class="card" aria-labelledby="wx-title">
+      <h2 id="wx-title">Väderlampa (TAF)</h2>
+      <form id="wx-form" class="wx-form">
+        <label>Flygplats
+          <input id="wx-station" type="text" maxlength="4" size="5" autocomplete="off" spellcheck="false">
+        </label>
+        <label>Tid
+          <select id="wx-hours">
+            <option value="1">nästa 1 h</option>
+            <option value="3">nästa 3 h</option>
+            <option value="6">nästa 6 h</option>
+            <option value="12">nästa 12 h</option>
+          </select>
+        </label>
+        <button type="submit">Hämta</button>
+      </form>
+      <div class="wx-minimums">
+        <label>Molnbas min (ft) <input id="wx-ceiling" type="number" min="0" step="100"></label>
+        <label>Sikt min (m) <input id="wx-visibility" type="number" min="0" step="500"></label>
+        <label>Vind max inkl. byar (kt) <input id="wx-wind" type="number" min="0" step="1"></label>
+      </div>
+      <div class="wx-result">
+        <span id="wx-lamp" class="wx-lamp" data-status="none" aria-hidden="true"></span>
+        <div>
+          <p id="wx-status" class="wx-status">Hämtar …</p>
+          <p id="wx-meta" class="hint"></p>
+        </div>
+      </div>
+      <ul id="wx-findings" class="wx-findings"></ul>
+      <pre id="wx-raw" class="wx-raw"></pre>
+      <details class="wx-paste">
+        <summary>Klistra in en TAF för hand</summary>
+        <textarea id="wx-paste" rows="4" placeholder="TAF ESSA 100500Z 1006/1112 22010KT 9999 BKN035 …"></textarea>
+        <button id="wx-paste-button" type="button">Använd</button>
+      </details>
+      <p class="hint">Grön lysdiod på pin 10 och röd på pin 11, var och en med motstånd till GND. Gult = båda lyser.
+        Hobbyverktyg – ersätter inte en riktig väderbriefing.</p>
+    </section>
+
     <section class="card" aria-labelledby="led-title">
       <h2 id="led-title">Lysdiod (pin 13) och knapp</h2>
       <div class="led-row">

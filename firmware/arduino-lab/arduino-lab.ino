@@ -10,6 +10,7 @@
 //   LED <0|1>                     LED state, after every change or LED command
 //   BTN <0|1>                     push button released (0) or pressed (1)
 //   PWM <0-255>                   brightness of the external LED on pin 9
+//   WX <0|G|Y|R>                  weather light: off, green, yellow (both), red
 //   RATE <ms>                     current telemetry interval
 //   PONG                          reply to PING
 //   ERR <message>                 the command was not understood
@@ -17,6 +18,7 @@
 // Web app -> board:
 //   LED 1 | LED 0 | LED ?         switch the built-in LED (pin 13) or ask for its state
 //   PWM <0-255> | PWM ?           set or ask for the external LED's brightness
+//   WX 0 | WX G | WX Y | WX R | WX ?  set or ask for the weather light
 //   RATE <ms>                     telemetry interval, 0 = off, otherwise 20-5000
 //   PING                          check that the board answers
 //
@@ -24,16 +26,20 @@
 // internal pull-up is used). Each press toggles the LED.
 // An external LED with a 220-1000 ohm series resistor between pin 9 and
 // GND. Pin 9 supports PWM, so its brightness can be dimmed.
+// Weather light: a green LED on pin 10 and a red LED on pin 11, each with
+// its own 220-1000 ohm resistor to GND. Yellow lights both.
 
 #include <stdlib.h>
 #include <string.h>
 
-const char FIRMWARE_VERSION[] = "3";
+const char FIRMWARE_VERSION[] = "4";
 const long BAUD_RATE = 115200;
 const uint8_t LED_PIN = LED_BUILTIN;
 const uint8_t SENSOR_PIN = A0;
 const uint8_t BUTTON_PIN = 2;
 const uint8_t PWM_LED_PIN = 9;  // must be a PWM pin (3, 5, 6, 9, 10 or 11 on the Uno)
+const uint8_t WX_GREEN_PIN = 10;
+const uint8_t WX_RED_PIN = 11;
 const unsigned long DEBOUNCE_MS = 30;
 
 const uint8_t MAX_LINE = 32;
@@ -43,6 +49,7 @@ bool lineOverflow = false;
 
 bool ledOn = false;
 uint8_t pwmLevel = 0;  // 0 = off, 255 = full brightness
+char wxState = '0';    // '0' off, 'G' green, 'Y' yellow, 'R' red
 unsigned long telemetryIntervalMs = 200;
 unsigned long lastTelemetryMs = 0;
 
@@ -64,6 +71,18 @@ void setLed(bool on) {
 void reportPwm() {
   Serial.print(F("PWM "));
   Serial.println(pwmLevel);
+}
+
+void reportWx() {
+  Serial.print(F("WX "));
+  Serial.println(wxState);
+}
+
+void setWx(char state) {
+  wxState = state;
+  digitalWrite(WX_GREEN_PIN, (state == 'G' || state == 'Y') ? HIGH : LOW);
+  digitalWrite(WX_RED_PIN, (state == 'R' || state == 'Y') ? HIGH : LOW);
+  reportWx();
 }
 
 void reportButton() {
@@ -109,6 +128,14 @@ void handleCommand(char *line) {
     pwmLevel = (uint8_t)value;
     analogWrite(PWM_LED_PIN, pwmLevel);
     reportPwm();
+  } else if (strcmp(command, "WX") == 0) {
+    if (argument != NULL && strlen(argument) == 1 && strchr("0GYR", argument[0]) != NULL) {
+      setWx(argument[0]);
+    } else if (argument != NULL && strcmp(argument, "?") == 0) {
+      reportWx();
+    } else {
+      Serial.println(F("ERR WX expects 0, G, Y, R or ?"));
+    }
   } else if (strcmp(command, "RATE") == 0) {
     if (argument == NULL) {
       reportRate();
@@ -187,12 +214,17 @@ void setup() {
   pinMode(BUTTON_PIN, INPUT_PULLUP);
   pinMode(PWM_LED_PIN, OUTPUT);
   analogWrite(PWM_LED_PIN, 0);
+  pinMode(WX_GREEN_PIN, OUTPUT);
+  pinMode(WX_RED_PIN, OUTPUT);
+  digitalWrite(WX_GREEN_PIN, LOW);
+  digitalWrite(WX_RED_PIN, LOW);
   Serial.begin(BAUD_RATE);
   Serial.print(F("HELLO arduino-lab "));
   Serial.println(FIRMWARE_VERSION);
   reportLed();
   reportButton();
   reportPwm();
+  reportWx();
   reportRate();
 }
 

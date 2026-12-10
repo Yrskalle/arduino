@@ -25,6 +25,22 @@ PWM pin, so the slider in the web app sets its brightness.
 
 ![Dimmable LED wiring: pin 9 to a resistor to the LED's long leg, short leg to GND](docs/wiring-led.svg)
 
+**Weather light (optional):** a green LED on pin 10 and a red LED on pin 11,
+each with its own 220–1000 Ω resistor to GND, wired like the dimmable LED.
+The web app fetches a TAF from [aviationweather.gov](https://aviationweather.gov/data/api/)
+and checks the chosen time window against your minimums (ceiling,
+visibility, wind including gusts):
+
+- **green**: every forecast period is within the minimums
+- **yellow** (both LEDs): only TEMPO or PROB groups are below them
+- **red**: the prevailing forecast (base, FM, BECMG) is below them, or it
+  forecasts thunderstorms, freezing precipitation, hail, funnel clouds,
+  squalls or CB
+
+During a BECMG change both the old and the new conditions count. The logic
+lives in `taf.js` and is covered by `node --test tests/*.test.mjs`. This is a
+hobby project and no substitute for an official weather briefing.
+
 ![Push button wiring: pin 2 to one corner leg, GND to the opposite corner](docs/wiring-button.svg)
 With nothing connected, A0 floats and shows noise; wire a potentiometer
 between 5V, A0 and GND to control it.
@@ -40,11 +56,13 @@ Plain text lines at 115200 baud, terminated by `\n`.
 | board → app | `LED <0\|1>` | LED state, after every change or `LED` command |
 | board → app | `BTN <0\|1>` | push button released or pressed |
 | board → app | `PWM <0-255>` | brightness of the external LED on pin 9 |
+| board → app | `WX <0\|G\|Y\|R>` | weather light: off, green, yellow, red |
 | board → app | `RATE <ms>` | current telemetry interval |
 | board → app | `PONG` | reply to `PING` |
 | board → app | `ERR <message>` | command not understood |
 | app → board | `LED 1` / `LED 0` / `LED ?` | switch the LED or ask for its state |
 | app → board | `PWM <0-255>` / `PWM ?` | dim the external LED or ask for its brightness |
+| app → board | `WX 0` / `G` / `Y` / `R` / `?` | set or ask for the weather light |
 | app → board | `RATE <ms>` | telemetry interval, `0` = off, otherwise 20–5000 |
 | app → board | `PING` | check that the board answers |
 
@@ -54,6 +72,8 @@ Plain text lines at 115200 baud, terminated by `\n`.
 |---|---|
 | `index.html`, `style.css`, `app.js` | the web app (no build step) |
 | `serial-transport.js` | USB transport; swap it for a WiFi/MQTT one later |
+| `taf.js`, `weather.js` | TAF parsing and evaluation, and the weather card |
+| `tests/` | unit tests for `taf.js` (`node --test tests/*.test.mjs`) |
 | `firmware/arduino-lab/` | the Arduino sketch |
 
 ## Limitations and next step

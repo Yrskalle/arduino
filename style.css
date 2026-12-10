@@ -122,6 +122,40 @@ button:disabled, select:disabled, input:disabled { opacity: 0.5; cursor: not-all
 .slider { flex: 1; min-width: 0; padding: 0; accent-color: var(--led-on); }
 .pwm-text { width: 3.5em; text-align: right; font-variant-numeric: tabular-nums; }
 
+.wx-form, .wx-minimums { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 12px; }
+.wx-form label, .wx-minimums label { display: grid; gap: 4px; font-size: 0.85rem; color: var(--text-secondary); }
+.wx-form input { text-transform: uppercase; width: 6em; }
+.wx-minimums input { width: 8em; }
+.wx-result { display: flex; align-items: center; gap: 16px; margin: 8px 0; }
+.wx-result p { margin: 0; }
+.wx-status { font-size: 1.15rem; font-weight: 600; }
+.wx-lamp {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--grid);
+  border: 1px solid var(--border);
+}
+.wx-lamp[data-status="green"] { background: var(--good); box-shadow: 0 0 16px var(--good); }
+.wx-lamp[data-status="yellow"] { background: var(--led-on); box-shadow: 0 0 16px var(--led-on); }
+.wx-lamp[data-status="red"] { background: var(--critical); box-shadow: 0 0 16px var(--critical); }
+.wx-findings { margin: 8px 0; padding-left: 18px; display: grid; gap: 8px; font-size: 0.9rem; }
+.wx-findings code { display: block; color: var(--text-secondary); font-size: 0.8rem; }
+.wx-finding-head { font-weight: 600; font-variant-numeric: tabular-nums; }
+.wx-raw {
+  margin: 8px 0;
+  white-space: pre-wrap;
+  font-size: 0.8rem;
+  background: var(--surface-0);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.wx-raw:empty { display: none; }
+.wx-paste { margin: 8px 0; font-size: 0.9rem; }
+.wx-paste textarea { display: block; width: 100%; margin: 8px 0; font: inherit; font-family: ui-monospace, monospace; font-size: 0.8rem;
+  border-radius: 8px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); padding: 8px; }
+
 .hero { margin: 0 0 8px; font-size: 2.4rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .hero .unit { font-size: 1rem; color: var(--text-secondary); font-weight: 400; }
 

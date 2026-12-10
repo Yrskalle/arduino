@@ -1,4 +1,5 @@
 import { SerialTransport } from './serial-transport.js';
+import { setupWeather, WX_CODES } from './weather.js';
 
 const WINDOW_MS = 30_000;
 const LOG_LIMIT = 200;
@@ -73,6 +74,10 @@ transport.onLine = (line) => {
       if (Number.isFinite(value)) addSample(value);
       return; // Too frequent for the log.
     }
+    case 'HELLO':
+      // The board restarts when the page connects: give it the weather light again.
+      send(`WX ${WX_CODES[weather.status()]}`);
+      break;
     case 'LED':
       ledOn = argument === '1';
       renderLed();
@@ -271,6 +276,10 @@ ui.chart.addEventListener('pointerleave', () => {
 });
 
 // ---------- Start ----------
+
+const weather = setupWeather((status) => {
+  if (transport.connected) send(`WX ${WX_CODES[status]}`);
+});
 
 if (!SerialTransport.isSupported()) {
   ui.unsupported.hidden = false;
